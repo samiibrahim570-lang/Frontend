@@ -37,11 +37,12 @@ export class CompanyAdminService {
 @Injectable({ providedIn: 'root' })
 export class BranchAdminService {
   private baseUrl = `${environment.apiUrl}/Branches`;
+  private baseUr2 = `${environment.apiUrl}/companies`;
   constructor(private http: HttpClient) {}
 
   /** Companies the logged-in user may manage branches for (all of them for Super Admin). */
   companies(): Observable<Pick<Company, 'id' | 'name' | 'isActive'>[]> {
-    return this.http.get<ApiResponse<Pick<Company, 'id' | 'name' | 'isActive'>[]>>(`${this.baseUrl}/companies`).pipe(map((r) => r.data));
+    return this.http.get<ApiResponse<Pick<Company, 'id' | 'name' | 'isActive'>[]>>(`${this.baseUr2}`).pipe(map((r) => r.data));
   }
 
   getAll(companyId?: number | null): Observable<Branch[]> {
