@@ -9,11 +9,12 @@ import { Item } from '../../core/models/master.model';
 import { ItemStockLedger } from '../../core/models/transactions.model';
 import { AuthService } from '../../core/services/auth.service';
 import { ExportService } from '../../core/services/export.service';
+import { DropdownComponent, OptionDirective } from '../../shared/components/dropdown/dropdown.component';
 
 @Component({
   selector: 'app-stock-ledger',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, DropdownComponent, OptionDirective],
   templateUrl: './stock-ledger.component.html'
 })
 export class StockLedgerComponent implements OnInit {

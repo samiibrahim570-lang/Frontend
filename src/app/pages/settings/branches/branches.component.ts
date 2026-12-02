@@ -8,11 +8,12 @@ import { AuthService } from '../../../core/services/auth.service';
 import { TenantService } from '../../../core/services/tenant.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { Branch, Company } from '../../../core/models/tenant.model';
+import { DropdownComponent, OptionDirective } from '../../../shared/components/dropdown/dropdown.component';
 
 @Component({
   selector: 'app-branches',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, DropdownComponent, OptionDirective],
   templateUrl: './branches.component.html'
 })
 export class BranchesComponent implements OnInit {
@@ -60,8 +61,8 @@ export class BranchesComponent implements OnInit {
     });
   }
 
-  setFilter(value: string): void {
-    this.companyFilter.set(Number(value) || null);
+  setFilter(value: number | null): void {
+    this.companyFilter.set(value);
   }
 
   openCreate(): void {

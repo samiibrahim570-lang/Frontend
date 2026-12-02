@@ -9,12 +9,11 @@
   <div class="form-row">
     <div class="form-group">
       <label>Item</label>
-      <select [(ngModel)]="selectedItemId">
-        <option [ngValue]="null" disabled>Select item</option>
+      <app-dropdown placeholder="Select item" [(ngModel)]="selectedItemId">
         @for (i of items(); track i.id) {
-          <option [ngValue]="i.id">{{ i.itemName }} ({{ i.itemCode }})</option>
+          <app-option [value]="i.id">{{ i.itemName }} ({{ i.itemCode }})</app-option>
         }
-      </select>
+      </app-dropdown>
     </div>
     <div class="form-group">
       <label>From</label>

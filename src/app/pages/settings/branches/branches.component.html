@@ -4,12 +4,12 @@
     <p class="text-muted mb-0">Each company has exactly one default branch. It is selected automatically when switching company.</p>
   </div>
   <div class="flex gap-8">
-    <select class="w-auto" [value]="companyFilter() ?? ''" (change)="setFilter($any($event.target).value)" aria-label="Filter by company">
-      <option value="">All companies</option>
+    <app-dropdown class="w-auto" [value]="companyFilter()" (valueChange)="setFilter($event)" label="Filter by company">
+      <app-option [value]="null">All companies</app-option>
       @for (c of companies(); track c.id) {
-        <option [value]="c.id" [selected]="c.id === companyFilter()">{{ c.name }}</option>
+        <app-option [value]="c.id">{{ c.name }}</app-option>
       }
-    </select>
+    </app-dropdown>
     @if (auth.canCreate('BRANCHES')) {
       <button class="btn btn-primary" (click)="openCreate()">+ New Branch</button>
     }
@@ -23,12 +23,11 @@
       <div class="form-row">
         <div class="form-group">
           <label>Company *</label>
-          <select formControlName="companyId">
-            <option [ngValue]="null" disabled>Select company</option>
+          <app-dropdown placeholder="Select company" formControlName="companyId">
             @for (c of companies(); track c.id) {
-              <option [ngValue]="c.id">{{ c.name }}</option>
+              <app-option [value]="c.id">{{ c.name }}</app-option>
             }
-          </select>
+          </app-dropdown>
           @if (form.get('companyId')?.touched && form.get('companyId')?.invalid) { <small class="text-danger">Select a company.</small> }
         </div>
         <div class="form-group">

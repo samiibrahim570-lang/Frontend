@@ -26,22 +26,22 @@
         </div>
         <div class="form-group">
           <label>Type *</label>
-          <select formControlName="gatePassType">
-            <option value="Sale">Sale (Outward)</option>
-            <option value="Purchase">Purchase (Inward)</option>
-          </select>
+          <app-dropdown formControlName="gatePassType">
+            <app-option value="Sale">Sale (Outward)</app-option>
+            <app-option value="Purchase">Purchase (Inward)</app-option>
+          </app-dropdown>
         </div>
       </div>
 
       <div class="form-row">
         <div class="form-group">
           <label>Booker <span class="text-muted">(shared for this trip)</span></label>
-          <select formControlName="bookerId">
-            <option [ngValue]="null">— none —</option>
+          <app-dropdown formControlName="bookerId">
+            <app-option [value]="null">— none —</app-option>
             @for (b of bookers(); track b.id) {
-              <option [ngValue]="b.id">{{ b.name }}</option>
+              <app-option [value]="b.id">{{ b.name }}</app-option>
             }
-          </select>
+          </app-dropdown>
         </div>
         <div class="form-group">
           <label>Driver Name</label>

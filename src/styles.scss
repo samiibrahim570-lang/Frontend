@@ -346,7 +346,8 @@ tbody tr:last-child td { border-bottom: none; }
 tbody tr { transition: background-color 0.1s ease; }
 tbody tr:hover { background: rgba(var(--color-primary-rgb), 0.03); }
 tbody tr.row-selected { background: rgba(var(--color-accent-rgb), 0.08); }
-td > input, td > select { min-width: 90px; }
+td > input { min-width: 90px; }
+td > app-dropdown { min-width: 180px; }
 
 /* ---------- Badges ---------- */
 .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; letter-spacing: 0.01em; }

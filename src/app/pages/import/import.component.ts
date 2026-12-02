@@ -7,6 +7,7 @@ import {
 } from '../../core/services/ai.service';
 import { AuthService } from '../../core/services/auth.service';
 import { ToastService } from '../../core/services/toast.service';
+import { DropdownComponent, OptionDirective } from '../../shared/components/dropdown/dropdown.component';
 
 type Step = 'upload' | 'map' | 'review' | 'done';
 
@@ -20,7 +21,7 @@ const SAMPLE_ROWS = 5;
 @Component({
   selector: 'app-import',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, DropdownComponent, OptionDirective],
   templateUrl: './import.component.html',
   styleUrl: './import.component.scss'
 })

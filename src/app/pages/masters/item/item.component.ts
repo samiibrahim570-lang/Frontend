@@ -8,11 +8,12 @@ import { AuthService } from '../../../core/services/auth.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { ExportService } from '../../../core/services/export.service';
 import { isLowStock } from '../../../core/services/stock-alert.service';
+import { DropdownComponent, OptionDirective } from '../../../shared/components/dropdown/dropdown.component';
 
 @Component({
   selector: 'app-item',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, DropdownComponent, OptionDirective],
   templateUrl: './item.component.html'
 })
 export class ItemComponent implements OnInit {

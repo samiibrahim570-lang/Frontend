@@ -14,18 +14,17 @@
   <div class="form-row">
     <div class="form-group">
       <label>{{ partyType }}</label>
-      <select [(ngModel)]="selectedPartyId">
-        <option [ngValue]="null" disabled>Select {{ partyType.toLowerCase() }}</option>
+      <app-dropdown placeholder="Select {{ partyType.toLowerCase() }}" [(ngModel)]="selectedPartyId">
         @if (partyType === 'Customer') {
           @for (c of customers(); track c.id) {
-            <option [ngValue]="c.id">{{ c.name }} ({{ c.code }})</option>
+            <app-option [value]="c.id">{{ c.name }} ({{ c.code }})</app-option>
           }
         } @else {
           @for (s of suppliers(); track s.id) {
-            <option [ngValue]="s.id">{{ s.name }} ({{ s.code }})</option>
+            <app-option [value]="s.id">{{ s.name }} ({{ s.code }})</app-option>
           }
         }
-      </select>
+      </app-dropdown>
     </div>
     <div class="form-group">
       <label>From</label>

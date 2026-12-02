@@ -32,10 +32,9 @@
             @for (row of rawRows.controls; track $index; let i = $index) {
               <tr [formGroupName]="i">
                 <td>
-                  <select formControlName="itemId">
-                    <option [ngValue]="null" disabled>Select raw material</option>
-                    @for (it of rawMaterialItems(); track it.id) { <option [ngValue]="it.id">{{ it.itemName }} ({{ it.unitOfMeasure }}) — stock: {{ it.currentStock }}{{ stock.isLow(it.itemCode) ? ' ⚠ low' : '' }}</option> }
-                  </select>
+                  <app-dropdown placeholder="Select raw material" formControlName="itemId">
+                    @for (it of rawMaterialItems(); track it.id) { <app-option [value]="it.id">{{ it.itemName }} ({{ it.unitOfMeasure }}) — stock: {{ it.currentStock }}{{ stock.isLow(it.itemCode) ? ' ⚠ low' : '' }}</app-option> }
+                  </app-dropdown>
                 </td>
                 <td><input type="number" formControlName="quantity" step="0.01" /></td>
                 <td><input type="number" formControlName="rate" step="0.01" /></td>
@@ -66,10 +65,9 @@
             @for (row of outputRows.controls; track $index; let i = $index) {
               <tr [formGroupName]="i">
                 <td>
-                  <select formControlName="itemId">
-                    <option [ngValue]="null" disabled>Select finished good</option>
-                    @for (it of finishedGoodItems(); track it.id) { <option [ngValue]="it.id">{{ it.itemName }} ({{ it.unitOfMeasure }})</option> }
-                  </select>
+                  <app-dropdown placeholder="Select finished good" formControlName="itemId">
+                    @for (it of finishedGoodItems(); track it.id) { <app-option [value]="it.id">{{ it.itemName }} ({{ it.unitOfMeasure }})</app-option> }
+                  </app-dropdown>
                 </td>
                 <td><input type="number" formControlName="quantity" step="0.01" /></td>
                 <td><input type="number" formControlName="rate" step="0.01" /></td>

@@ -17,11 +17,11 @@
     <div class="form-row">
       <div class="form-group">
         <label>Import</label>
-        <select [ngModel]="entity()" (ngModelChange)="entity.set($event); step.set('upload'); result.set(null)" [disabled]="busy()">
+        <app-dropdown [ngModel]="entity()" (ngModelChange)="entity.set($event); step.set('upload'); result.set(null)" [disabled]="busy()">
           @for (e of entities; track e.key) {
-            <option [value]="e.key">{{ e.label }}</option>
+            <app-option [value]="e.key">{{ e.label }}</app-option>
           }
-        </select>
+        </app-dropdown>
       </div>
       <div class="form-group">
         <label>Excel / CSV file</label>
@@ -30,11 +30,11 @@
       @if (sheetNames().length > 1) {
         <div class="form-group">
           <label>Sheet</label>
-          <select [ngModel]="sheetName()" (ngModelChange)="selectSheet($event); step.set('upload')" [disabled]="busy()">
+          <app-dropdown [ngModel]="sheetName()" (ngModelChange)="selectSheet($event); step.set('upload')" [disabled]="busy()">
             @for (s of sheetNames(); track s) {
-              <option [value]="s">{{ s }}</option>
+              <app-option [value]="s">{{ s }}</app-option>
             }
-          </select>
+          </app-dropdown>
         </div>
       }
     </div>
@@ -75,12 +75,12 @@
                 <td><strong>{{ m.sourceColumn }}</strong></td>
                 <td class="text-muted sample">{{ sample(i) }}</td>
                 <td>
-                  <select [ngModel]="m.targetField ?? ''" (ngModelChange)="setMapping(i, $event)" [disabled]="busy()">
-                    <option value="">— skip —</option>
+                  <app-dropdown [ngModel]="m.targetField ?? ''" (ngModelChange)="setMapping(i, $event)" [disabled]="busy()">
+                    <app-option value="">— skip —</app-option>
                     @for (f of fields(); track f.field) {
-                      <option [value]="f.field">{{ f.label }}{{ f.required ? ' *' : '' }}</option>
+                      <app-option [value]="f.field">{{ f.label }}{{ f.required ? ' *' : '' }}</app-option>
                     }
-                  </select>
+                  </app-dropdown>
                 </td>
                 <td>
                   @if (m.targetField && m.confidence !== 'high') {

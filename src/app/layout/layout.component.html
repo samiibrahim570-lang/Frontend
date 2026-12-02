@@ -80,22 +80,22 @@
         <div class="tenant-switcher" title="Switch company / branch">
           <app-icon name="company" [size]="16"></app-icon>
           @if (tenant.companies().length > 1) {
-            <select class="tenant-select" aria-label="Company" [value]="tenant.companyId()" (change)="onCompanyChange($any($event.target).value)">
+            <app-dropdown compact class="tenant-select" label="Company" [value]="tenant.companyId()" (valueChange)="onCompanyChange($event)">
               @for (c of tenant.companies(); track c.id) {
-                <option [value]="c.id" [selected]="c.id === tenant.companyId()">{{ c.name }}</option>
+                <app-option [value]="c.id">{{ c.name }}</app-option>
               }
-            </select>
+            </app-dropdown>
           } @else {
             <span class="tenant-name">{{ tenant.currentCompany()?.name }}</span>
           }
           <span class="tenant-sep">/</span>
           <app-icon name="branch" [size]="16"></app-icon>
           @if (tenant.branches().length > 1) {
-            <select class="tenant-select" aria-label="Branch" [value]="tenant.branchId()" (change)="onBranchChange($any($event.target).value)">
+            <app-dropdown compact class="tenant-select" label="Branch" [value]="tenant.branchId()" (valueChange)="onBranchChange($event)">
               @for (b of tenant.branches(); track b.id) {
-                <option [value]="b.id" [selected]="b.id === tenant.branchId()">{{ b.name }}{{ b.isDefault ? ' (default)' : '' }}</option>
+                <app-option [value]="b.id">{{ b.name }}{{ b.isDefault ? ' (default)' : '' }}</app-option>
               }
-            </select>
+            </app-dropdown>
           } @else {
             <span class="tenant-name">{{ tenant.currentBranch()?.name }}</span>
           }

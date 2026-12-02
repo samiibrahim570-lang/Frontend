@@ -13,11 +13,12 @@ import { ExportService } from '../../core/services/export.service';
 import { DateRange } from '../../core/utils/date.util';
 import { DateRangeFilterComponent } from '../../shared/components/date-range-filter/date-range-filter.component';
 import { PagerComponent } from '../../shared/components/pager/pager.component';
+import { DropdownComponent, OptionDirective } from '../../shared/components/dropdown/dropdown.component';
 
 @Component({
   selector: 'app-voucher',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, DateRangeFilterComponent, PagerComponent],
+  imports: [CommonModule, ReactiveFormsModule, DateRangeFilterComponent, PagerComponent, DropdownComponent, OptionDirective],
   templateUrl: './voucher.component.html'
 })
 export class VoucherComponent implements OnInit {

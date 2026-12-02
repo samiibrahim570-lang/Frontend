@@ -15,6 +15,7 @@ import { RETURN_CONFIG, ReturnConfig, ReturnDoc, ReturnableInvoice, ReturnKind }
 import { DateRange } from '../../core/utils/date.util';
 import { DateRangeFilterComponent } from '../../shared/components/date-range-filter/date-range-filter.component';
 import { PagerComponent } from '../../shared/components/pager/pager.component';
+import { DropdownComponent, OptionDirective } from '../../shared/components/dropdown/dropdown.component';
 
 interface PartyOption { id: number; name: string; code: string; }
 interface InvoiceOption { id: number; invoiceNo: string; invoiceDate: string; netAmount: number; status: string; }
@@ -23,7 +24,7 @@ interface InvoiceOption { id: number; invoiceNo: string; invoiceDate: string; ne
 @Component({
   selector: 'app-return',
   standalone: true,
-  imports: [CommonModule, FormsModule, DateRangeFilterComponent, PagerComponent],
+  imports: [CommonModule, FormsModule, DateRangeFilterComponent, PagerComponent, DropdownComponent, OptionDirective],
   templateUrl: './return.component.html'
 })
 export class ReturnComponent implements OnInit {

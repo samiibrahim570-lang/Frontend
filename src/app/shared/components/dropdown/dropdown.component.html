@@ -1,0 +1,36 @@
+<button #trigger type="button" class="trigger" role="combobox" aria-haspopup="listbox"
+        [class.open]="open()" [class.compact]="compact()" [disabled]="disabled()"
+        [attr.aria-label]="ariaName()" [attr.aria-expanded]="open()" [attr.aria-controls]="open() ? id : null"
+        [attr.aria-activedescendant]="open() && active() >= 0 ? id + '-' + active() : null"
+        [title]="selected()?.label ?? ''" (click)="toggle()" (blur)="onBlur()">
+  <span class="text" [class.empty]="!selected()">{{ selected()?.label ?? placeholder() }}</span>
+  <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+</button>
+
+@if (open()) {
+  <div #panel class="panel" popover="manual">
+    @if (searchable()) {
+      <div class="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input #searchBox type="search" placeholder="Search..." aria-label="Search options" autocomplete="off"
+               [attr.aria-controls]="id" [attr.aria-activedescendant]="active() >= 0 ? id + '-' + active() : null"
+               [value]="query()" (input)="search(searchBox.value); $event.stopPropagation()" (change)="$event.stopPropagation()" />
+      </div>
+    }
+    <div class="list" role="listbox" [id]="id">
+      @for (c of filtered(); track $index) {
+        <div class="option" role="option" [id]="id + '-' + $index" [class.active]="$index === active()"
+             [class.selected]="c.value === current()" [class.disabled]="c.disabled"
+             [attr.aria-selected]="c.value === current()" [attr.aria-disabled]="c.disabled || null"
+             (mousedown)="$event.preventDefault()" (mousemove)="active.set($index)" (click)="choose(c)">
+          <span class="option-label">{{ c.label }}</span>
+          @if (c.value === current()) {
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+          }
+        </div>
+      } @empty {
+        <div class="none">{{ query() ? 'No match found' : 'Nothing to select yet' }}</div>
+      }
+    </div>
+  </div>
+}

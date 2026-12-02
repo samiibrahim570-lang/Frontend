@@ -22,19 +22,17 @@
       </div>
       <div class="form-group">
         <label>{{ cfg.partyLabel }} *</label>
-        <select [(ngModel)]="partyId" (ngModelChange)="onPartyChange()">
-          <option [ngValue]="null" disabled>Select {{ cfg.partyLabel.toLowerCase() }}</option>
-          @for (p of parties(); track p.id) { <option [ngValue]="p.id">{{ p.name }} ({{ p.code }})</option> }
-        </select>
+        <app-dropdown placeholder="Select {{ cfg.partyLabel.toLowerCase() }}" [(ngModel)]="partyId" (ngModelChange)="onPartyChange()">
+          @for (p of parties(); track p.id) { <app-option [value]="p.id">{{ p.name }} ({{ p.code }})</app-option> }
+        </app-dropdown>
       </div>
       <div class="form-group">
         <label>Original {{ cfg.invoiceLabel }} *</label>
-        <select [(ngModel)]="invoiceId" (ngModelChange)="onInvoiceChange()" [disabled]="!partyId">
-          <option [ngValue]="null" disabled>{{ partyId ? 'Select invoice' : 'Select ' + cfg.partyLabel.toLowerCase() + ' first' }}</option>
+        <app-dropdown [placeholder]="partyId ? 'Select invoice' : 'Select ' + cfg.partyLabel.toLowerCase() + ' first'" [(ngModel)]="invoiceId" (ngModelChange)="onInvoiceChange()" [disabled]="!partyId">
           @for (i of invoices(); track i.id) {
-            <option [ngValue]="i.id">{{ i.invoiceNo }} · {{ i.invoiceDate | date: 'dd-MMM-yyyy' }} · {{ i.netAmount | number: '1.0-0' }}</option>
+            <app-option [value]="i.id">{{ i.invoiceNo }} · {{ i.invoiceDate | date: 'dd-MMM-yyyy' }} · {{ i.netAmount | number: '1.0-0' }}</app-option>
           }
-        </select>
+        </app-dropdown>
       </div>
     </div>
 

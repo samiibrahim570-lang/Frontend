@@ -13,13 +13,14 @@ import { ExportService } from '../../core/services/export.service';
 import { toIsoDate, DateRange } from '../../core/utils/date.util';
 import { DateRangeFilterComponent } from '../../shared/components/date-range-filter/date-range-filter.component';
 import { PagerComponent } from '../../shared/components/pager/pager.component';
+import { DropdownComponent, OptionDirective } from '../../shared/components/dropdown/dropdown.component';
 
 type GatePassType = 'Sale' | 'Purchase';
 
 @Component({
   selector: 'app-gate-pass',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, DateRangeFilterComponent, PagerComponent],
+  imports: [CommonModule, ReactiveFormsModule, DateRangeFilterComponent, PagerComponent, DropdownComponent, OptionDirective],
   templateUrl: './gate-pass.component.html'
 })
 export class GatePassComponent implements OnInit {

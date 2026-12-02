@@ -23,12 +23,11 @@
         </div>
         <div class="form-group">
           <label>Role *</label>
-          <select formControlName="roleId">
-            <option [ngValue]="null" disabled>Select role</option>
+          <app-dropdown placeholder="Select role" formControlName="roleId">
             @for (r of roles(); track r.id) {
-              <option [ngValue]="r.id">{{ r.roleName }}</option>
+              <app-option [value]="r.id">{{ r.roleName }}</app-option>
             }
-          </select>
+          </app-dropdown>
         </div>
       </div>
       <div class="form-row">

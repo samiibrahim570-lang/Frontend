@@ -14,11 +14,12 @@ import { StockAlertService } from '../../core/services/stock-alert.service';
 import { DateRange } from '../../core/utils/date.util';
 import { DateRangeFilterComponent } from '../../shared/components/date-range-filter/date-range-filter.component';
 import { PagerComponent } from '../../shared/components/pager/pager.component';
+import { DropdownComponent, OptionDirective } from '../../shared/components/dropdown/dropdown.component';
 
 @Component({
   selector: 'app-production',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, DateRangeFilterComponent, PagerComponent],
+  imports: [CommonModule, ReactiveFormsModule, DateRangeFilterComponent, PagerComponent, DropdownComponent, OptionDirective],
   templateUrl: './production.component.html'
 })
 export class ProductionComponent implements OnInit {

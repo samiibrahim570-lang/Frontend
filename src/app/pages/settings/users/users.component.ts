@@ -6,13 +6,14 @@ import { AppUser, Role } from '../../../core/models/auth.model';
 import { Branch } from '../../../core/models/tenant.model';
 import { AuthService } from '../../../core/services/auth.service';
 import { ToastService } from '../../../core/services/toast.service';
+import { DropdownComponent, OptionDirective } from '../../../shared/components/dropdown/dropdown.component';
 
 interface CompanyGroup { companyId: number; companyName: string; branches: Branch[]; }
 
 @Component({
   selector: 'app-users',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, DropdownComponent, OptionDirective],
   templateUrl: './users.component.html'
 })
 export class UsersComponent implements OnInit {

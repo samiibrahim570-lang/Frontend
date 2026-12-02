@@ -11,6 +11,7 @@ import { ThemeSwitcherComponent } from '../shared/components/theme-switcher/them
 import { GlobalSearchComponent } from '../shared/components/global-search/global-search.component';
 import { TenantService } from '../core/services/tenant.service';
 import { BRAND } from '../core/config/brand.config';
+import { DropdownComponent, OptionDirective } from '../shared/components/dropdown/dropdown.component';
 
 interface DisplayGroup {
   label: string;
@@ -20,7 +21,7 @@ interface DisplayGroup {
 @Component({
   selector: 'app-layout',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, IconComponent, NotificationBellComponent, ThemeSwitcherComponent, GlobalSearchComponent],
+  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, IconComponent, NotificationBellComponent, ThemeSwitcherComponent, GlobalSearchComponent, DropdownComponent, OptionDirective],
   templateUrl: './layout.component.html',
   styleUrl: './layout.component.scss'
 })
@@ -42,13 +43,11 @@ export class LayoutComponent implements OnInit {
     this.tenant.loadContext().subscribe(() => this.tenant.letterhead().subscribe());
   }
 
-  onCompanyChange(value: string): void {
-    const id = Number(value);
+  onCompanyChange(id: number): void {
     if (id && id !== this.tenant.companyId()) this.tenant.switchTo(id); // default branch of that company
   }
 
-  onBranchChange(value: string): void {
-    const id = Number(value);
+  onBranchChange(id: number): void {
     const companyId = this.tenant.companyId();
     if (id && companyId && id !== this.tenant.branchId()) this.tenant.switchTo(companyId, id);
   }

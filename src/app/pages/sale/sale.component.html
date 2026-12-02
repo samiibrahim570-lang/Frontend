@@ -20,17 +20,16 @@
         <div class="form-group"><label>Invoice Date *</label><input type="date" formControlName="invoiceDate" /></div>
         <div class="form-group">
           <label>Customer *</label>
-          <select formControlName="customerId">
-            <option [ngValue]="null" disabled>Select customer</option>
-            @for (c of customers(); track c.id) { <option [ngValue]="c.id">{{ c.name }} ({{ c.code }})</option> }
-          </select>
+          <app-dropdown placeholder="Select customer" formControlName="customerId">
+            @for (c of customers(); track c.id) { <app-option [value]="c.id">{{ c.name }} ({{ c.code }})</app-option> }
+          </app-dropdown>
         </div>
         <div class="form-group">
           <label>Booker</label>
-          <select formControlName="bookerId">
-            <option [ngValue]="null">— None —</option>
-            @for (b of bookers(); track b.id) { <option [ngValue]="b.id">{{ b.name }}</option> }
-          </select>
+          <app-dropdown formControlName="bookerId">
+            <app-option [value]="null">— None —</app-option>
+            @for (b of bookers(); track b.id) { <app-option [value]="b.id">{{ b.name }}</app-option> }
+          </app-dropdown>
         </div>
       </div>
 
@@ -49,10 +48,9 @@
             @for (row of itemRows.controls; track $index; let i = $index) {
               <tr [formGroupName]="i">
                 <td>
-                  <select formControlName="itemId">
-                    <option [ngValue]="null" disabled>Select item</option>
-                    @for (it of items(); track it.id) { <option [ngValue]="it.id">{{ it.itemName }} ({{ it.unitOfMeasure }}){{ stock.isLow(it.itemCode) ? ' — ⚠ low stock' : '' }}</option> }
-                  </select>
+                  <app-dropdown placeholder="Select item" formControlName="itemId">
+                    @for (it of items(); track it.id) { <app-option [value]="it.id">{{ it.itemName }} ({{ it.unitOfMeasure }}){{ stock.isLow(it.itemCode) ? ' — ⚠ low stock' : '' }}</app-option> }
+                  </app-dropdown>
                 </td>
                 <td><input type="number" formControlName="quantity" step="0.01" /></td>
                 <td><input type="number" formControlName="rate" step="0.01" /></td>

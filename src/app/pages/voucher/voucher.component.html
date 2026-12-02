@@ -22,20 +22,20 @@
         </div>
         <div class="form-group">
           <label>Party Type *</label>
-          <select formControlName="partyType">
-            <option value="Customer">Customer</option>
-            <option value="Supplier">Supplier</option>
-            <option value="Other">Other</option>
-          </select>
+          <app-dropdown formControlName="partyType">
+            <app-option value="Customer">Customer</app-option>
+            <app-option value="Supplier">Supplier</app-option>
+            <app-option value="Other">Other</app-option>
+          </app-dropdown>
         </div>
         <div class="form-group">
           <label>Voucher Type *</label>
-          <select formControlName="voucherType">
-            <option value="Receipt">Receipt (money in)</option>
-            <option value="Payment">Payment (money out)</option>
-            <option value="JournalDebit">Journal Debit</option>
-            <option value="JournalCredit">Journal Credit</option>
-          </select>
+          <app-dropdown formControlName="voucherType">
+            <app-option value="Receipt">Receipt (money in)</app-option>
+            <app-option value="Payment">Payment (money out)</app-option>
+            <app-option value="JournalDebit">Journal Debit</app-option>
+            <app-option value="JournalCredit">Journal Credit</app-option>
+          </app-dropdown>
         </div>
       </div>
 
@@ -43,23 +43,21 @@
         @if (form.value.partyType === 'Customer') {
           <div class="form-group">
             <label>Customer *</label>
-            <select formControlName="customerId">
-              <option [ngValue]="null" disabled>Select customer</option>
+            <app-dropdown placeholder="Select customer" formControlName="customerId">
               @for (c of customers(); track c.id) {
-                <option [ngValue]="c.id">{{ c.name }} ({{ c.code }})</option>
+                <app-option [value]="c.id">{{ c.name }} ({{ c.code }})</app-option>
               }
-            </select>
+            </app-dropdown>
           </div>
         }
         @if (form.value.partyType === 'Supplier') {
           <div class="form-group">
             <label>Supplier *</label>
-            <select formControlName="supplierId">
-              <option [ngValue]="null" disabled>Select supplier</option>
+            <app-dropdown placeholder="Select supplier" formControlName="supplierId">
               @for (s of suppliers(); track s.id) {
-                <option [ngValue]="s.id">{{ s.name }} ({{ s.code }})</option>
+                <app-option [value]="s.id">{{ s.name }} ({{ s.code }})</app-option>
               }
-            </select>
+            </app-dropdown>
           </div>
         }
         <div class="form-group">
@@ -68,12 +66,12 @@
         </div>
         <div class="form-group">
           <label>Payment Mode</label>
-          <select formControlName="paymentMode">
-            <option value="Cash">Cash</option>
-            <option value="Bank">Bank</option>
-            <option value="Cheque">Cheque</option>
-            <option value="Online">Online</option>
-          </select>
+          <app-dropdown formControlName="paymentMode">
+            <app-option value="Cash">Cash</app-option>
+            <app-option value="Bank">Bank</app-option>
+            <app-option value="Cheque">Cheque</app-option>
+            <app-option value="Online">Online</app-option>
+          </app-dropdown>
         </div>
         <div class="form-group">
           <label>Reference No</label>

@@ -8,11 +8,12 @@ import { Customer, Supplier } from '../../core/models/master.model';
 import { LedgerReport, PartyBalanceSummary } from '../../core/models/transactions.model';
 import { AuthService } from '../../core/services/auth.service';
 import { ExportService } from '../../core/services/export.service';
+import { DropdownComponent, OptionDirective } from '../../shared/components/dropdown/dropdown.component';
 
 @Component({
   selector: 'app-ledger',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, DropdownComponent, OptionDirective],
   templateUrl: './ledger.component.html'
 })
 export class LedgerComponent implements OnInit {

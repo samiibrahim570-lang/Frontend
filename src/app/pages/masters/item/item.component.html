@@ -26,21 +26,20 @@
         </div>
         <div class="form-group">
           <label>Category *</label>
-          <select formControlName="categoryId">
-            <option [ngValue]="null" disabled>Select category</option>
+          <app-dropdown placeholder="Select category" formControlName="categoryId">
             @for (c of categories(); track c.id) {
-              <option [ngValue]="c.id">{{ c.categoryName }}</option>
+              <app-option [value]="c.id">{{ c.categoryName }}</app-option>
             }
-          </select>
+          </app-dropdown>
         </div>
         <div class="form-group">
           <label>Unit of Measure *</label>
-          <select formControlName="unitOfMeasure">
-            <option value="Kg">Kg</option>
-            <option value="Bag">Bag</option>
-            <option value="Ton">Ton</option>
-            <option value="Piece">Piece</option>
-          </select>
+          <app-dropdown formControlName="unitOfMeasure">
+            <app-option value="Kg">Kg</app-option>
+            <app-option value="Bag">Bag</app-option>
+            <app-option value="Ton">Ton</app-option>
+            <app-option value="Piece">Piece</app-option>
+          </app-dropdown>
         </div>
       </div>
 
