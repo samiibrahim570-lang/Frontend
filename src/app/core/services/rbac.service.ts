@@ -25,6 +25,9 @@ export class MenuService extends CrudService<Menu> {
 @Injectable({ providedIn: 'root' })
 export class UserService {
   private baseUrl = `${environment.apiUrl}/Users`;
+  private baseUr2 = `${environment.apiUrl}/Roles`;
+  private baseUr3 = `${environment.apiUrl}/Branches`;
+
 
   constructor(private http: HttpClient) {}
 
@@ -38,12 +41,12 @@ export class UserService {
 
   /** Roles the logged-in user may give (Super Admin role only for a Super Admin). */
   assignableRoles(): Observable<Role[]> {
-    return this.http.get<ApiResponse<Role[]>>(`${this.baseUrl}/roles`).pipe(map((r) => r.data));
+    return this.http.get<ApiResponse<Role[]>>(`${this.baseUr2}`).pipe(map((r) => r.data));
   }
 
   /** Active branches of the companies the logged-in user may assign. */
   assignableBranches(): Observable<Branch[]> {
-    return this.http.get<ApiResponse<Branch[]>>(`${this.baseUrl}/branches`).pipe(map((r) => r.data));
+    return this.http.get<ApiResponse<Branch[]>>(`${this.baseUr3}`).pipe(map((r) => r.data));
   }
 
   create(payload: {
