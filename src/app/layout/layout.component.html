@@ -18,10 +18,22 @@
 
     <nav class="nav-scroll">
       @for (group of groupedMenus(); track group.label) {
-        <div class="nav-group">
+        <div class="nav-group" [class.open]="sidebarOpen && isOpen(group.label)">
           @if (sidebarOpen) {
-            <div class="nav-group-label">{{ group.label }}</div>
+            <button type="button" class="nav-group-label" [class.open]="isOpen(group.label)" [class.current]="currentGroup() === group.label" (click)="toggleGroup(group.label)"
+                    [attr.aria-expanded]="isOpen(group.label)" [attr.aria-controls]="'nav-group-' + $index">
+              <span class="nav-tile"><app-icon [name]="group.icon" [size]="18"></app-icon></span>
+              <span class="nav-group-text">
+                <span class="nav-group-name">{{ group.label }}</span>
+                <span class="nav-group-hint">{{ group.hint }}</span>
+              </span>
+              @if (!isOpen(group.label) && stock.count() > 0 && hasItemMenu(group)) {
+                <span class="count-badge group-badge" [title]="stock.count() + ' items at or below reorder level'">{{ stock.count() > 99 ? '99+' : stock.count() }}</span>
+              }
+              <svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
           }
+          <div class="nav-group-body" [class.open]="!sidebarOpen || isOpen(group.label)" [id]="'nav-group-' + $index"><div>
           @for (menu of group.menus; track menu.menuId) {
             <a
               [routerLink]="menu.route"
@@ -39,14 +51,24 @@
               }
             </a>
           }
+          </div></div>
         </div>
       }
 
       <!-- AI tools are not menu rows in the database; shown to every user (server checks permissions) -->
-      <div class="nav-group">
+      <div class="nav-group" [class.open]="sidebarOpen && isOpen(aiGroup)">
         @if (sidebarOpen) {
-          <div class="nav-group-label">AI Tools</div>
+          <button type="button" class="nav-group-label" [class.open]="isOpen(aiGroup)" [class.current]="currentGroup() === aiGroup" (click)="toggleGroup(aiGroup)"
+                    [attr.aria-expanded]="isOpen(aiGroup)" [attr.aria-controls]="'nav-group-ai'">
+              <span class="nav-tile"><app-icon name="assistant" [size]="18"></app-icon></span>
+              <span class="nav-group-text">
+                <span class="nav-group-name">{{ aiGroup }}</span>
+                <span class="nav-group-hint">{{ canImport() ? 'Assistant, Excel import' : 'Assistant' }}</span>
+              </span>
+              <svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
         }
+        <div class="nav-group-body" [class.open]="!sidebarOpen || isOpen(aiGroup)" id="nav-group-ai"><div>
         <a routerLink="/assistant" routerLinkActive="active" class="nav-item" title="Business Assistant" (click)="closeMobile()">
           <app-icon name="assistant" [size]="18"></app-icon>
           @if (sidebarOpen) { <span>Business Assistant</span> }
@@ -57,6 +79,7 @@
             @if (sidebarOpen) { <span>Import from Excel</span> }
           </a>
         }
+        </div></div>
       </div>
     </nav>
 

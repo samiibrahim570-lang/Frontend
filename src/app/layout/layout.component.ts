@@ -1,6 +1,7 @@
-import { Component, OnInit, inject, computed } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject, computed, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
-import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../core/services/auth.service';
 import { IconComponent } from '../shared/components/icon/icon.component';
 import { MENU_GROUPS, MENU_ICON_MAP } from '../shared/config/menu-groups.config';
@@ -15,6 +16,8 @@ import { DropdownComponent, OptionDirective } from '../shared/components/dropdow
 
 interface DisplayGroup {
   label: string;
+  icon: string;
+  hint: string;
   menus: (MenuPermission & { icon: string })[];
 }
 
@@ -30,6 +33,7 @@ export class LayoutComponent implements OnInit {
   stock = inject(StockAlertService);
   tenant = inject(TenantService);
   private router = inject(Router);
+  private destroyRef = inject(DestroyRef);
   readonly brand = BRAND;
 
   logoUrl = computed(() => this.tenant.logoUrl(this.tenant.currentCompany()?.logoPath));
@@ -39,6 +43,10 @@ export class LayoutComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    this.openGroupForUrl(this.router.url);
+    this.router.events.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((e) => {
+      if (e instanceof NavigationEnd) this.openGroupForUrl(e.urlAfterRedirects);
+    });
     // allowed companies/branches for the switcher; warm the letterhead cache used by exports
     this.tenant.loadContext().subscribe(() => this.tenant.letterhead().subscribe());
   }
@@ -70,11 +78,43 @@ export class LayoutComponent implements OnInit {
         .map((m) => ({ ...m, icon: MENU_ICON_MAP[m.menuKey.toUpperCase()] || 'dashboard' }));
 
       if (menus.length > 0) {
-        groups.push({ label: group.label, menus });
+        // the hint lists only the pages this user may open
+        groups.push({ label: group.label, icon: group.icon, hint: menus.map((m) => m.menuName).join(', ').replace(/^Reports$/, 'View all reports'), menus });
       }
     }
     return groups;
   });
+
+  // ---- Sidebar accordion: one section open at a time ----
+  readonly aiGroup = 'AI Tools';
+  private openGroup = signal<string | null>(null);
+  readonly currentGroup = signal<string | null>(null);
+  private lastPath = '';
+
+  isOpen(label: string): boolean {
+    return this.openGroup() === label;
+  }
+
+  toggleGroup(label: string): void {
+    this.openGroup.set(this.isOpen(label) ? null : label);
+  }
+
+  hasItemMenu(group: DisplayGroup): boolean {
+    return group.menus.some((m) => m.menuKey.toUpperCase() === 'ITEM');
+  }
+
+  /** Opens the section of the page being shown. Query-only changes keep whatever the user opened. */
+  private openGroupForUrl(url: string): void {
+    const path = url.split(/[?#]/)[0];
+    if (path === this.lastPath) return;
+    this.lastPath = path;
+    const matches = (route?: string | null) => !!route && (path === route || path.startsWith(route + '/'));
+    const label = ['/assistant', '/import'].some(matches)
+      ? this.aiGroup
+      : this.groupedMenus().find((g) => g.menus.some((m) => matches(m.route)))?.label;
+    this.currentGroup.set(label ?? null);
+    if (label) this.openGroup.set(label);
+  }
 
   toggleSidebar(): void {
     this.sidebarOpen = !this.sidebarOpen;
